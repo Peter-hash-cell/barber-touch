@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BARBER TOUCH 💈</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        /* Background for whole page */
+        body {
+            background: url('Mencut.jpeg') no-repeat center center fixed;
+            background-size: cover;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            color: white;
+        }
+
+        /* Container for content overlay */
+        .container {
+            background: rgba(0,0,0,0.7);
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 600px;
+            margin: 50px auto;
+            text-align: center;
+        }
+
+        /* Glowing heading */
+        h1 {
+            color: gold;
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 5px gold; }
+            to { text-shadow: 0 0 20px orange; }
+        }
+
+        input, select, button {
+            width: 90%;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 8px;
+            border: none;
+            font-size: 1em;
+        }
+
+        input, select {
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background: gold;
+            color: black;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+        }
+
+        .payment-info {
+            color: #FFD700;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>BARBER TOUCH 💈</h1>
+        <p>Premium Grooming Experience</p>
+
+        <!-- Booking Form -->
+        <input type="text" id="name" placeholder="Your Name" required>
+        <input type="tel" id="phone" placeholder="Phone Number" required>
+
+        <select id="service">
+            <option>Haircut - KSH 100</option>
+			<option>Head Haircut + Black dye - KSH 300</option>
+			<option>Head Haircut + Black dye +coloured highlighter - KSH 400</option>
+            <option>Beard Trim - KSH 50</option>
+			<option>Beard Trim + coloured highlighter- KSH 150</option>
+            <option>Haircut + Beard - KSH 100</option >
+			<option>Haircut + Beard + black dye - KSH 300</option>
+			<option>Beard + black dye- KSH 250</option>
+			<option>Beard + black dye +  head coloured dye - KSH 650</option>
+			<option>Beard + head black dye- KSH 250</option>
+			<option> Kid  head Haircut - KSH 50</option>
+			<option> Kid Haircut + head coloured dye - KSH 300<option>
+            <option>Colour head Hair Dye (buying+applying) - KSH 400</option>
+            <option>Black Dye head (buying+applying) - KSH 200</option>
+            <option>Blowout Application (including buying) - KSH 280</option>
+			<option>Head haircut + Blowout Application (including buying) - KSH 380</option>
+			<option>Head haircut + Blowout Application +black dye (including buying) - KSH 580</option>
+			<option>Head haircut + Blowout Application +black dye +coloured dye (including buying) - KSH 980</option>
+            <option> head Cut +beard - KSH 50</option>
+			<option> head Cut - KSH 50</option>
+            <option>Dread Retouch - KSH 600</option>
+			 <option>Dread Retouch black dye - KSH 800</option>
+			  <option>Dread Retouch + dread tip coloured dye highlighter - KSH 1000</option>
+        </select>
+
+        <label>Select Date:</label>
+        <input type="date" id="date">
+
+        <label>Select Time:</label>
+        <input type="time" id="time">
+
+        <!-- WhatsApp Booking Button -->
+        <p class="payment-info">
+            💳 Booking Fee: KSH 100 <br>
+            Payment via M-Pesa coming soon
+        </p>
+
+        <button onclick="sendToWhatsApp()">Book Appointment</button>
+    </div>
+
+    <script>
+        function sendToWhatsApp() {
+            var name = document.getElementById("name").value;
+            var phone = document.getElementById("phone").value;
+            var service = document.getElementById("service").value;
+            var date = document.getElementById("date").value;
+            var time = document.getElementById("time").value;
+
+            if (!name || !phone || !date || !time) {
+                alert("Please fill all fields before booking.");
+                return;
+            }
+
+            var message = "Hello Peter, I want to book an appointment.%0A%0A"
+                        + "Name: " + name + "%0A"
+                        + "Phone: " + phone + "%0A"
+                        + "Service: " + service + "%0A"
+                        + "Date: " + date + "%0A"
+                        + "Time: " + time;
+
+            // WhatsApp number with country code
+            window.open("https://wa.me/254712410854?text=" + message, "_blank");
+        }
+    </script>
+</body>
+</html>
